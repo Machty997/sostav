@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Составные мачты: когда сборная конструкция выгоднее телескопической</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e0cfbc;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .article-banner {
+            max-width: 980px;
+            width: 100%;
+            background: #fffaf3;
+            border-radius: 48px;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.8);
+            overflow: hidden;
+            border: 1px solid #e8d5bc;
+        }
+
+        .article-inner {
+            padding: 48px 52px;
+        }
+
+        .brand-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 2px solid #eedfc8;
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .brand-icon {
+            font-size: 2.4rem;
+            filter: drop-shadow(2px 2px 6px rgba(0,0,0,0.1));
+        }
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            color: #2b291c;
+        }
+        .brand-name span {
+            color: #b47a41;
+        }
+        .expert-tag {
+            background: #e9d8c2;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #8b623b;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #2b2a1e;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+        h1 a {
+            color: #b87a3a;
+            text-decoration: none;
+        }
+        h1 a:hover {
+            text-decoration: underline;
+        }
+        .lead {
+            font-size: 1rem;
+            color: #5c523b;
+            margin-bottom: 32px;
+            border-left: 3px solid #dfbc8c;
+            padding-left: 18px;
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        .author-section {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .avatar-box {
+            flex-shrink: 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .avatar-circle {
+            background: #ede0cf;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+            border: 2px solid #fff0e2;
+        }
+        .avatar-caption {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #a07d50;
+            margin-top: 0px;
+        }
+        .bio-text {
+            flex: 1;
+        }
+        .bio-text p {
+            margin-bottom: 18px;
+            line-height: 1.55;
+            color: #3c3726;
+            font-size: 0.95rem;
+        }
+
+        .full-article {
+            margin-top: 8px;
+        }
+        .full-article h2 {
+            font-size: 1.55rem;
+            margin: 28px 0 14px 0;
+            color: #2f2b1c;
+            font-weight: 600;
+            border-left: 4px solid #c1925c;
+            padding-left: 16px;
+        }
+        .full-article h3 {
+            font-size: 1.25rem;
+            margin: 22px 0 12px 0;
+            color: #9b6a3a;
+            font-weight: 600;
+        }
+        .full-article p {
+            margin-bottom: 18px;
+            line-height: 1.55;
+            color: #3f3a28;
+            font-size: 0.96rem;
+        }
+        .full-article ul, .full-article ol {
+            margin: 12px 0 20px 30px;
+            color: #3f3a28;
+        }
+        .full-article li {
+            margin: 6px 0;
+            line-height: 1.5;
+        }
+        .full-article a {
+            color: #b87a3a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #eedbbd;
+        }
+        .full-article a:hover {
+            border-bottom-color: #b87a3a;
+        }
+
+        .expert-cognacs {
+            background: #f6ede1;
+            border-radius: 28px;
+            padding: 22px 28px;
+            margin: 32px 0 28px;
+            border: 1px solid #ebd8be;
+        }
+        .expert-cognacs p {
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #b47a41;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+        .cognac-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .cognac-links a {
+            background: #ffffffdb;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #5a3f22;
+            text-decoration: none;
+            border: 1px solid #e2cdad;
+            transition: all 0.2s;
+        }
+        .cognac-links a:hover {
+            background: #fff3e6;
+            border-color: #c19560;
+            color: #7b4f24;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 720px) {
+            .article-inner {
+                padding: 28px 22px;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .avatar-circle {
+                width: 70px;
+                height: 70px;
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="article-banner">
+    <div class="article-inner">
+        <div class="brand-head">
+            <div class="brand-logo">
+                <span class="brand-icon"></span>
+                <div class="brand-name"><span>Составные мачты</span></div>
+            </div>
+            <div class="expert-tag">сборная конструкция</div>
+        </div>
+
+        <h1>Составные мачты: когда сборная конструкция выгоднее телескопической</h1>
+        <div class="lead">Мачта из отдельных звеньев разбирается и собирается обратно: в отличие от телескопической, секции не выдвигаются, а соединяются встык. Такая конструкция дешевле, перевозится в обычном кузове и ремонтируется по звеньям. Разбираем, когда сборная схема — правильный выбор, и чем трёхгранные звенья лучше круглых.</div>
+
+        <div class="author-section">
+            <div class="avatar-box">
+                <div class="avatar-circle">🔩</div>
+                <div class="avatar-caption">мачты</div>
+            </div>
+            <div class="bio-text">
+                <p>Их собирают из колен, которые стыкуют на муфтах или резьбовых замках. Количество звеньев определяет высоту: можно набрать пять метров или несколько десятков. В разобранном виде комплект превращается в компактный пакет, который помещается в багажник или кузов.</p>
+            </div>
+        </div>
+
+        <div class="full-article">
+            <h2>Что такое составные мачты</h2>
+            <p>Их собирают из колен, которые стыкуют на муфтах или резьбовых замках. Количество звеньев определяет высоту: можно набрать пять метров или несколько десятков. В разобранном виде комплект превращается в компактный пакет, который помещается в багажник или кузов. Основные особенности такие:</p>
+            <ul>
+                <li>конструкция из отдельных звеньев (колен), соединяемых муфтами или резьбовыми замками;</li>
+                <li>высота набирается количеством звеньев — от нескольких метров до десятков при условии расчётного основания и оттяжек нужной ярусности (особенно для несамонесущих стволов);</li>
+                <li>в разобранном виде — компактный пакет для перевозки в кузове или багажнике;</li>
+                <li>материал: преимущественно алюминиевые сплавы, реже сталь и композит.</li>
+            </ul>
+            <p>Соединения выбирают по нагрузке: муфты проще и быстрее, резьбовые замки надёжнее при высоких нагрузках. Для длительной эксплуатации стыки защищают от влаги и пыли.</p>
+            <p>Алюминий выбирают из-за веса: элементы легко носить и собирать вручную. Сталь берут для больших высот и тяжёлых антенн, композит — там, где нужна радиопрозрачность.</p>
+
+            <h2>Составные против телескопических: сравнение</h2>
+            <p>Выбор между схемами упирается в задачу. Составная мачта выигрывает в цене и перевозке, телескопическая — в скорости развёртывания. Поэтому для редких установок чаще берут сборную, а для частых — выдвижную. Основные различия такие:</p>
+            <ul>
+                <li>цена: составная конструкция при равной высоте заметно дешевле телескопической;</li>
+                <li>транспортировка: звенья везутся где угодно, телескопической нужен кузов под полную длину;</li>
+                <li>скорость сборки: телескопическая выдвигается за минуты, составная собирается десятки минут;</li>
+                <li>обслуживание: повреждённое звено составной мачты меняется отдельно, без замены всей конструкции;</li>
+                <li>жёсткость: под тяжёлые антенны часто выигрывает телескопическая либо трёхгранная составная.</li>
+            </ul>
+            <p>Сломанную секцию выдвижной схемы отдельно не заменишь: клин или вмятина часто выводит из строя весь комплект. У сборной схемы дефектный элемент меняют, а остальные продолжают работать. Это снижает стоимость владения при частых переездах и перевозках. Стоимость считают за весь срок: разница в цене покупки может исчезнуть, если телескопическую часто ремонтируют.</p>
+
+            <h2>Трёхгранные составные мачты</h2>
+            <p>Сечение такой секции — треугольник. Его собирают из трёх поясов, соединённых раскосами. Форма даёт жёсткость при малом весе, и поэтому трёхгранные секции давно используют для антенных мачт. Основные свойства такие:</p>
+            <ul>
+                <li>сечение-треугольник: секции соединяются фланцами, болтами, штифтами или хомутами в зависимости от серии (тип замка сверяют с паспортом изделия);</li>
+                <li>самонесущая способность выше круглой при сопоставимом весе;</li>
+                <li>классика антенных мачт для радиосвязи и измерительных станций;</li>
+                <li>меньшая парусность решётчатых трёхгранных версий — плюс при ветре.</li>
+            </ul>
+            <p>Угловые пояса обычно делают из труб, а раскосы из прутка или уголка. Расстояние между раскосами определяет жёсткость на изгиб и устойчивость отдельных поясов.</p>
+            <p>Решётчатая секция пропускает ветер сквозь себя, поэтому нагрузка на ствол и оттяжки снижается. Секции одного типа взаимозаменяемы: ремонт сводится к замене повреждённого элемента. Для больших высот трёхгранную схему часто сочетают с оттяжками в несколько ярусов.</p>
+
+            <h2>Где применяются составные мачты</h2>
+            <p>Их ставят там, где важны перевозка и быстрая замена элементов. Чаще всего это временные и выездные объекты, а также антенные посты за городом. Типичные области такие:</p>
+            <ul>
+                <li>антенны радиосвязи, интернета и телевидения за городом;</li>
+                <li>мобильные станции мониторинга и экспедиционные комплексы;</li>
+                <li>временные объекты: стройплощадки, полевые лагеря, мероприятия;</li>
+                <li>мачты связи там, где нужна разборность и частые переезды.</li>
+            </ul>
+            <p>Для частых переездов важны разборность и малый вес элементов. Экспедиционным комплексам важно, чтобы комплект собирался без инструмента, в перчатках и на морозе. Для постоянной работы на открытой площадке сборный ствол дополняют оттяжками: они разгружают ствол и повышают устойчивость. Перевозка в чехлах защищает резьбу и замки от грязи. Звенья маркируют, чтобы собирать их в правильном порядке. Антенну, кронштейны и кабель выбирают с учётом парусности: именно они вместе со стволом определяют ветровую нагрузку на расчёт.</p>
+
+            <h2>Составные мачты от производителя</h2>
+            <p>Конструкцию подбирают под высоту, антенный пост и ветровой район. Завод <a href="https://machty.ru/" target="_blank" rel="noopener noreferrer">machty.ru</a> изготавливает составные мачты, включая трёхгранные и составные мачты связи. Специалисты помогают подобрать секции, замки и комплектацию под задачу. Для антенных постов связи комплектацию дополняют кронштейнами и закладными деталями под основание. Что обычно предлагают:</p>
+            <ul>
+                <li>звенья, замки и оттяжки под рост высоты и нагрузку заказчика;</li>
+                <li>расчёт на ветровую нагрузку для района установки.</li>
+            </ul>
+            <p>После установки редко удаётся нарастить ствол без пересчёта оттяжек и основания, поэтому запас по высоте закладывают заранее. Перед заказом полезно определить высоту, массу антенны и частоту переездов. По ним подбирают материал секций и тип соединения, а также решают, нужны ли оттяжки. Если высота растёт, число ярусов оттяжек увеличивают: это снижает изгиб и колебания.</p>
+
+            <div class="expert-cognacs">
+                <p>🔩 ПРОИЗВОДИТЕЛЬ МАЧТ</p>
+                <div class="cognac-links">
+                    <a href="https://machty.ru/" target="_blank" rel="noopener noreferrer">Составные мачты — завод machty.ru</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
